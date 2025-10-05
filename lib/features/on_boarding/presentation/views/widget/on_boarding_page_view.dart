@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:myapp/core/utils/app_colors.dart';
+import 'package:myapp/core/utils/app_images.dart';
+import 'package:myapp/core/utils/app_text_styles.dart';
+import 'package:myapp/features/on_boarding/presentation/views/widget/page_view_item.dart';
+
+class OnBoardingPageView extends StatelessWidget {
+  const OnBoardingPageView({super.key, required this.pageController});
+  final PageController pageController;
+
+  @override
+  Widget build(BuildContext context) {
+    return PageView(
+      controller: pageController,
+      children: [
+        PageViewItem(
+          image: Assets.imagesFruitbasket,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text('مرحبًا بك في ', style: TextStyles.bold23),
+              Text(
+                ' HUB',
+                style: TextStyles.bold23.copyWith(
+                  color: AppColors.primaryColor,
+                ),
+              ),
+              Text(
+                'Fruit',
+                style: TextStyles.bold23.copyWith(
+                  color: AppColors.secondaryColor,
+                ),
+              ),
+            ],
+          ),
+          backgroundImage: Assets.imagesPageview1,
+          subtitle:
+              'اكتشف تجربة تسوق فريدة مع FruitHUB. استكشف مجموعتنا الواسعة من الفواكه الطازجة الممتازة واحصل على أفضل العروض والجودة العالية.',
+          isVisable: true,
+        ),
+        PageViewItem(
+          image: Assets.imagesPineapple,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'ابحث وتسوق',
+                style: TextStyle(
+                  color: Color(0xFF0C0D0D),
+                  fontSize: 23,
+                  fontFamily: 'Cairo',
+                  fontWeight: FontWeight.w700,
+                  height: 0,
+                ),
+              ),
+            ],
+          ),
+          backgroundImage: Assets.imagesPageview2,
+          subtitle:
+              'نقدم لك أفضل الفواكه المختارة بعناية. اطلع على التفاصيل والصور والتقييمات لتتأكد من اختيار الفاكهة المثالية',
+          isVisable: false,
+        ),
+      ],
+    );
+  }
+}
